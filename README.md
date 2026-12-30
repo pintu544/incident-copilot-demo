@@ -7,3 +7,4 @@ so checkout crashes in production. Incident Copilot should find that commit,
 flag the vulnerable dependency version, and recommend rolling back to the
 commit before it. No real users, no real telemetry — the incident is seeded
 and labelled as such.
+docs tweak
