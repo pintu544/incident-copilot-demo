@@ -1,10 +1,10 @@
 // Checkout payload shaping for the demo shop.
+const _ = require('lodash');
 function normalizeEmail(order) {
-  const email = order && order.customer && order.customer.email;
-  if (!email) throw new Error('customer email is required');
+  const email = _.get(order, 'customer.contact.email');
   return email.trim().toLowerCase();
 }
 function buildCheckout(order) {
-  return { email: normalizeEmail(order), items: order.items || [], total: (order.items || []).reduce((s, i) => s + i.price * i.qty, 0) };
+  return { email: normalizeEmail(order), items: order.items || [], total: _.sumBy(order.items || [], i => i.price * i.qty) };
 }
 module.exports = { normalizeEmail, buildCheckout };
